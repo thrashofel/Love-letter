@@ -1,0 +1,398 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Letter For You</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400;1,500&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Poppins:wght@300;400&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    min-height: 100vh;
+    overflow-x: hidden;
+    overflow-y: auto;
+    background: #f3eee5;
+    color: #49352f;
+    font-family: 'Cormorant Garamond', serif;
+}
+
+nav {
+    padding: 25px;
+    text-align: center;
+    font-family: 'Poppins', sans-serif;
+    font-size: 10px;
+    letter-spacing: 5px;
+    color: #97766b;
+}
+
+.hero {
+    min-height: 85vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 45px 20px;
+}
+
+.eyebrow {
+    font-family: 'Poppins', sans-serif;
+    font-size: 10px;
+    letter-spacing: 4px;
+    color: #a77b70;
+    text-transform: uppercase;
+    margin-bottom: 30px;
+}
+
+h1 {
+    font-family: 'Playfair Display', serif;
+    font-weight: 400;
+    font-size: clamp(43px, 9vw, 75px);
+    line-height: 1.2;
+}
+
+h1 em {
+    color: #9a514b;
+}
+
+.hero p {
+    font-size: 20px;
+    font-style: italic;
+    color: #947d70;
+    margin-top: 22px;
+}
+
+.scroll {
+    margin-top: 75px;
+    font-family: 'Poppins', sans-serif;
+    font-size: 10px;
+    letter-spacing: 3px;
+    color: #a88b7d;
+    animation: float 2s infinite ease-in-out;
+}
+
+@keyframes float {
+    50% { transform: translateY(8px); }
+}
+
+/* Envelope section */
+
+.envelope-section {
+    padding: 75px 20px 100px;
+    text-align: center;
+    background: #e9dfd2;
+}
+
+.section-title {
+    font-size: 35px;
+    font-weight: 400;
+    margin-bottom: 15px;
+}
+
+.section-subtitle {
+    font-size: 17px;
+    font-style: italic;
+    color: #947b6f;
+    margin-bottom: 50px;
+}
+
+.envelope {
+    position: relative;
+    width: min(300px, 80vw);
+    height: 190px;
+    margin: 0 auto;
+    background: #a65e55;
+    border-radius: 3px;
+    cursor: pointer;
+    box-shadow: 0 15px 35px #8e6c5c30;
+    transition: transform .4s;
+}
+
+.envelope:hover {
+    transform: translateY(-5px);
+}
+
+.envelope::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: #b96d61;
+    clip-path: polygon(0 0, 50% 60%, 100% 0);
+    z-index: 3;
+    transform-origin: top;
+    transition: transform .7s;
+}
+
+.envelope::after {
+    content: "♡";
+    position: absolute;
+    top: 75px;
+    left: 50%;
+    transform: translateX(-50%);
+    color: #f4e5d6;
+    font-size: 35px;
+    z-index: 4;
+}
+
+.envelope.open::before {
+    transform: rotateX(180deg);
+    z-index: 0;
+}
+
+.envelope.open {
+    opacity: .6;
+}
+
+.envelope-label {
+    margin-top: 25px;
+    font-size: 17px;
+    font-style: italic;
+    color: #8e6d62;
+}
+
+/* Letter */
+
+.letter-section {
+    padding: 100px 20px;
+    display: flex;
+    justify-content: center;
+}
+
+.letter {
+    width: min(650px, 100%);
+    padding: clamp(30px, 7vw, 65px);
+    background: #fffaf0;
+    border: 1px solid #e4d6c5;
+    box-shadow: 0 15px 45px #604a3615;
+    opacity: 0;
+    transform: translateY(30px);
+    transition: .8s ease;
+}
+
+.letter.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.letter-date {
+    font-size: 15px;
+    font-style: italic;
+    color: #a18a7a;
+    text-align: right;
+    margin-bottom: 45px;
+}
+
+.letter h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 32px;
+    font-weight: 400;
+    color: #98554d;
+    margin-bottom: 30px;
+}
+
+.letter p {
+    font-size: 21px;
+    line-height: 1.9;
+    margin-bottom: 22px;
+}
+
+.signature {
+    margin-top: 45px;
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 28px;
+    color: #98554d;
+}
+
+.closing {
+    padding: 100px 20px;
+    text-align: center;
+    background: #49352f;
+    color: #f3e9dc;
+}
+
+.closing .small {
+    font-family: 'Poppins', sans-serif;
+    font-size: 10px;
+    letter-spacing: 4px;
+    color: #c7a69a;
+    margin-bottom: 30px;
+}
+
+.closing h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(40px, 8vw, 65px);
+    font-weight: 400;
+}
+
+.closing h2 em {
+    color: #d99d91;
+}
+
+.closing p {
+    margin-top: 25px;
+    font-size: 19px;
+    font-style: italic;
+    color: #d8c4b5;
+}
+
+footer {
+    padding: 25px;
+    text-align: center;
+    background: #49352f;
+    color: #ad9485;
+    font-family: 'Poppins', sans-serif;
+    font-size: 9px;
+    letter-spacing: 3px;
+}
+</style>
+</head>
+
+<body>
+
+<nav>AN UNFINISHED LOVE LETTER</nav>
+
+<section class="hero">
+    <div class="eyebrow">To someone extraordinary</div>
+
+    <h1>
+        Some things<br>
+        are better left <em>unsaid.</em>
+    </h1>
+
+    <p>But perhaps, not this one.</p>
+
+    <div class="scroll">SCROLL TO DISCOVER ↓</div>
+</section>
+
+<section class="envelope-section">
+
+    <h2 class="section-title">A letter awaits.</h2>
+
+    <p class="section-subtitle">
+        Something I've been meaning to tell you.
+    </p>
+
+    <div class="envelope" id="envelope"
+         onclick="openLetter()">
+    </div>
+
+    <p class="envelope-label" id="envelopeText">
+        Click the envelope to open ♡
+    </p>
+
+</section>
+
+<section class="letter-section" id="letterSection">
+
+    <div class="letter" id="letter">
+
+        <div class="letter-date">
+            A little note from my heart.
+        </div>
+
+        <h2>Dear Cleo,</h2>
+
+        <p>
+            I don't think you understand how beautiful
+            the little things about you are.
+        </p>
+
+        <p>
+            The way you smile, the way you speak,
+            the little expressions you make without
+            even realizing it. Somehow, those ordinary
+            moments have become some of my favourite things.
+        </p>
+
+        <p>
+            I could spend hours trying to find the
+            right words, searching through dictionaries
+            and poetry books, hoping to find a sentence
+            that could explain what I feel towards you.
+        </p>
+
+        <p>
+            But perhaps love doesn't always need
+            an extraordinary vocabulary.
+        </p>
+
+        <p>
+            Sometimes, it's simply knowing that someone
+            exists and feeling a little more grateful
+            for the world because of it.
+        </p>
+
+        <p>
+            So here's the simplest thing I can say:
+            I'm glad I met you cle.
+        </p>
+
+        <p>
+            And, in case nobody has reminded you today,
+            you are incredibly special.
+        </p>
+
+        <div class="signature">
+            With love, always.
+        </div>
+
+    </div>
+
+</section>
+
+<section class="closing">
+
+    <div class="small">AND FINALLY...</div>
+
+    <h2>
+        I love <em>you.</em>
+    </h2>
+
+    <p>
+        Three words, a thousand feelings.
+    </p>
+
+</section>
+
+<footer>
+    MADE WITH LOVE · 2026
+</footer>
+
+<script>
+
+function openLetter() {
+
+    const envelope = document.getElementById("envelope");
+    const letter = document.getElementById("letter");
+    const text = document.getElementById("envelopeText");
+
+    envelope.classList.add("open");
+
+    text.innerText = "A little something, just for you ♡";
+
+    letter.classList.add("show");
+
+    setTimeout(() => {
+        document.getElementById("letterSection")
+        .scrollIntoView({ behavior: "smooth" });
+    }, 500);
+
+}
+
+</script>
+
+</body>
+</html>
